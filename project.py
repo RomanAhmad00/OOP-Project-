@@ -116,3 +116,104 @@ def show_menu():
         )
 
 
+# Main Program
+def main():
+
+    print("====================================")
+    print("   ONLINE FOOD DELIVERY SYSTEM")
+    print("      ORDER MANAGEMENT")
+    print("====================================")
+
+    customer_name = input("Enter Customer Name: ")
+
+    order = Order(101, customer_name)
+
+    while True:
+
+        print("\n========== MAIN MENU ==========")
+        print("1. View Food Menu")
+        print("2. Add Food to Order")
+        print("3. View Order")
+        print("4. Calculate Total Bill")
+        print("5. Confirm Order")
+        print("6. Update Order Status")
+        print("7. Track Order")
+        print("8. Exit")
+
+        choice = input("\nEnter your choice: ")
+
+        if choice == "1":
+
+            show_menu()
+
+        elif choice == "2":
+
+            show_menu()
+
+            try:
+                food_id = int(input("Enter Food ID: "))
+                quantity = int(input("Enter Quantity: "))
+
+                selected_food = None
+
+                for food in menu:
+                    if food.food_id == food_id:
+                        selected_food = food
+                        break
+
+                if selected_food:
+                    order.add_item(selected_food, quantity)
+                else:
+                    print("Invalid Food ID!")
+
+            except ValueError:
+                print("Please enter valid numbers!")
+
+        elif choice == "3":
+
+            order.show_order()
+
+        elif choice == "4":
+
+            print(
+                "Total Bill: Rs.",
+                order.calculate_total()
+            )
+
+        elif choice == "5":
+
+            order.confirm_order()
+
+        elif choice == "6":
+
+            print("\nAvailable Statuses:")
+            print("Pending")
+            print("Confirmed")
+            print("Preparing")
+            print("Out for Delivery")
+            print("Delivered")
+
+            status = input("Enter New Order Status: ")
+
+            order.update_status(status)
+
+        elif choice == "7":
+
+            print("\n========== ORDER TRACKING ==========")
+            print("Order ID:", order.order_id)
+            print("Current Status:", order.get_status())
+
+        elif choice == "8":
+
+            print("\nThank you for using our system!")
+            break
+
+        else:
+
+            print("Invalid choice! Please try again.")
+
+
+# Program Execution
+if __name__ == "__main__":
+    main()
+
